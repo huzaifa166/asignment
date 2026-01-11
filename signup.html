@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #660202, #141c29 , #141c29);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .signup-box {
+      background:linear-gradient(135deg,black,rgb(3, 3, 39),rgb(3, 55, 71)
+      );
+      padding: 25px;
+      border-radius: 12px;
+      width: 330px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .signup-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .signup-box input {
+      width: 100%;
+      padding: 10px;
+       padding-right: 0px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .signup-box button {
+      width: 100%;
+      padding: 10px;
+      background: #2575fc;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .signup-box button:hover {
+      background: #1a5edb;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-box">
+    <h2 style="color: #ccc;">Create Account</h2>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+
+    <button onclick="signUp()">Sign Up</button>
+
+    <div class="message" id="message">
+        <p> ALREADY HAVE AN ACCOUNT.
+            <a href="login.html">SIGN-UP</a></p>
+    </div>
+  </div>
+
+  <script>
+    function signUp() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+      const message = document.getElementById("message");
+
+      if (name === "" || email === "" || password === "" || confirm === "") {
+        message.style.color = "red";
+        message.textContent = "All fields are required!";
+        return;
+        
+      }
+
+      if (password !== confirm) {
+        message.style.color = "red";
+        alert('password does not match')
+        return;
+      }
+
+      message.style.color = "green";
+      message.textContent = "Sign up successful!";
+    }
+  
+  </script>
+
+</body>
+</html>

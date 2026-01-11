@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #660202, #141c29, #141c29);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .signup-box {
+            background: linear-gradient(135deg, #11110c, #141c29, #9399a3);
+            padding: 25px;
+            border-radius: 12px;
+            width: 330px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .signup-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .signup-box input {
+            width: 100%;
+            padding: 10px;
+            padding-right: 0px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .signup-box button {
+            width: 100%;
+            padding: 10px;
+            background: #2575fc;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .signup-box button:hover {
+            background: #1a5edb;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+       a{
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            color: #147002;
+        }
+        p{
+            font-style: italic;
+            padding-left: 25px;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="signup-box">
+        <h2 style="color: #ccc;">Create Account</h2>
+
+        
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        
+        <button onclick="signUp()">login</button>
+
+        <div class="message" id="message"></div> <p>
+            DONT HAVE AN ACCOUNT?
+            <a href="signup.html">SIGN-UP</a>
+        </p>
+
+    </div>
+    <script>
+        function signUp() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+
+    
+            if (email === "" || password === "") {
+                message.style.color = "red";
+                message.textContent = "All fields are required!";
+                return;
+            }
+
+            const numberOnly = /^\d+$/;
+
+            if (!numberOnly.test(password)) {
+                message.style.color = "red";
+                message.textContent = "Password must contain numbers only!";
+                return;
+            }
+
+            if (password.length < 6) {
+                message.style.color = "red";
+                message.textContent = "Password must be at least 6 digits!";
+                return;
+            }
+
+            message.style.color = "green";
+            message.textContent = "Login successful!";
+        }
+    </script>
+       
+</body>
+
+</html>

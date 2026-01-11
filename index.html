@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Optional CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #141010;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: linear-gradient(110deg,black,white,black);
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(218, 157, 44, 0.808);
+            font-family: serif;
+        }
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            text-decoration: none;
+            background: #1c1c1d;
+            color: white;
+            border-radius: 10px;
+        }
+        a:hover {
+            background: #021f3f;
+        }
+         .box{
+            opacity: 0;
+            transform: translatex(-500px);
+            animation: fadeUp 3s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translatex(0);
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1>Welcome</h1>
+        <p>Please login or create an account</p>
+
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+    </div>
+
+</body>
+</html>
